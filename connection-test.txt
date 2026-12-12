@@ -1,0 +1,3 @@
+FDCSWorkbench GitHub write/read test
+Date: 2026-12-12
+This temporary file is for connector permission verification only.
