@@ -1,5 +1,15 @@
 # 符冬便利店 · 更新记录
 
+## V1.0.1 修复版 — 2026-12-12
+
+### 修复与兼容性
+
+- 移动端恢复四项主要功能的底部导航，增加安全区域留白。
+- 新版 V5 加密备份包含旧版模板与记录；导入时恢复数据并重建模板关联。
+- 保持 V1.0.0（V4）加密备份导入兼容，旧备份中的模板与记录按原格式缺省为空。
+- PIN 连续错误次数与 30 秒锁定状态写入浏览器本地存储，刷新页面不会清零；这仍是轻量访问限制，不是强认证。
+- 修正项目主页与源码仓库链接。
+
 ## V1.0.0 正式版 — 2026-10-10
 
 这是首个面向日常使用的正式版本。发布基于已完成用户测试的工作台版本。
@@ -32,5 +42,5 @@
 
 ### 在线使用
 
-- 工作台：https://colayunfu.github.io/FDSDTrialdisplayrack/
-- 源代码：https://github.com/ColaYunFu/FDSDTrialdisplayrack
+- 工作台：https://colayunfu.github.io/FDCSWorkbench/
+- 源代码：https://github.com/ColaYunFu/FDCSWorkbench
