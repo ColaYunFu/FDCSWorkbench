@@ -159,6 +159,75 @@ body{color:var(--ink)}
 /* Unified team member card picker */
 .member-picker-wrap{display:grid;gap:10px;margin-top:2px}.member-picker-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.member-picker-head strong{font-size:10px;color:#52696d}.member-picker-head span{font-size:9px;color:#6b8e7e;background:var(--mint-soft);padding:5px 8px;border-radius:999px}.member-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px}.member-picker-card{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:13px;background:var(--paper);text-align:left;color:var(--ink);transition:border-color .16s,background .16s,box-shadow .16s,transform .16s}.member-picker-card:hover{border-color:var(--mint);background:var(--mint-soft);transform:translateY(-1px)}.member-picker-card.selected{border-color:#79bd98;background:var(--mint-soft);box-shadow:inset 0 0 0 1px rgba(91,167,127,.16)}.member-picker-avatar{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;background:var(--blue-soft);color:var(--navy);font-size:15px;font-weight:850}.member-picker-card.selected .member-picker-avatar{background:var(--mint-soft)}.member-picker-copy{display:grid;gap:4px;min-width:0;flex:1}.member-picker-copy strong{font-size:11px;color:var(--navy);overflow-wrap:anywhere}.member-picker-copy small{font-size:9px;color:#819292}.member-picker-check{width:21px;height:21px;flex:none;display:grid;place-items:center;border:1px solid #dce6df;border-radius:7px;color:transparent;background:#fff;font-size:12px;font-weight:900}.member-picker-card.selected .member-picker-check{color:#fff;border-color:#5ba77f;background:#5ba77f}.member-picker-hint{font-size:9px;color:#89999a;line-height:1.6}
 .member-role-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.member-role-badge{display:inline-flex;align-items:center;padding:3px 7px;border-radius:7px;background:var(--purple-soft);color:var(--navy);font-size:9px;font-weight:750;line-height:1.4}.member-role-badge.muted{background:var(--mint-soft);color:#6c8580}.member-team-tag{display:grid;gap:4px;justify-items:start}.member-team-tag .member-role-badges{margin-top:0}.workspace-member-card{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.45)}.workspace-member-main{display:flex;align-items:center;gap:7px}.workspace-member-main input{flex:1;min-width:0;border:1px solid #dfe7e0;background:#fffefa;border-radius:9px;padding:9px 10px;font-size:10px;color:var(--ink)}.team-role-list{display:grid;gap:6px;padding-left:10px}.team-role-item{display:flex;align-items:center;gap:6px}.team-role-item input{flex:1;min-width:0;border:1px solid #dfe7e0;background:#fffefa;border-radius:8px;padding:7px 9px;font-size:10px;color:var(--ink)}.team-role-add{justify-self:start;margin-left:10px}.member-picker-copy .member-role-badges{margin-top:0}.team-member-avatar{display:inline-grid;place-items:center;flex:none;object-fit:cover;border-radius:14px;background:var(--mint-soft);color:var(--navy);font-size:17px;font-weight:850}.team-member-avatar-fallback{border:1px solid var(--line)}.team-directory-row{align-items:center}.team-member-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.team-member-edit-layout{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:start}.team-member-avatar-preview{display:grid;place-items:center;padding:8px;border:1px dashed var(--line);border-radius:16px;background:var(--surface-soft)}.team-member-edit-fields{display:grid;gap:12px;min-width:0}.team-avatar-clear{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:10px}@media(max-width:520px){.team-member-edit-layout{grid-template-columns:1fr}.team-member-avatar-preview{justify-self:start}.team-directory-row{flex-wrap:wrap}.team-member-actions{width:100%;padding-left:60px}}@media(max-width:520px){.member-picker{grid-template-columns:1fr}.member-picker-card{padding:11px}}
+
+/* Deep-sea night: explicit text contrast for components with legacy fixed colors */
+:root[data-theme="night"] .breadcrumb strong,
+:root[data-theme="night"] .top-pill,
+:root[data-theme="night"] .user-switch,
+:root[data-theme="night"] .section-caption,
+:root[data-theme="night"] .card-meta,
+:root[data-theme="night"] .panel-head small,
+:root[data-theme="night"] .template-info strong,
+:root[data-theme="night"] .record-info strong,
+:root[data-theme="night"] .template-info small,
+:root[data-theme="night"] .record-info small,
+:root[data-theme="night"] .empty-inline,
+:root[data-theme="night"] .footnote,
+:root[data-theme="night"] .status-text,
+:root[data-theme="night"] .user-choice small,
+:root[data-theme="night"] .reminder-info small,
+:root[data-theme="night"] .calendar-weekday,
+:root[data-theme="night"] .mindmap-card-meta,
+:root[data-theme="night"] .mindmap-reminder,
+:root[data-theme="night"] .mindmap-empty,
+:root[data-theme="night"] .member-picker-head strong,
+:root[data-theme="night"] .member-picker-copy small,
+:root[data-theme="night"] .member-picker-hint,
+:root[data-theme="night"] .tag-editor-head strong,
+:root[data-theme="night"] .tag-editor-head small,
+:root[data-theme="night"] .memo-editor-wrap label,
+:root[data-theme="night"] .memo-editor-wrap small,
+:root[data-theme="night"] .form-field label,
+:root[data-theme="night"] .form-field small,
+:root[data-theme="night"] .mindmap-form-reminders label{color:var(--muted)}
+:root[data-theme="night"] .empty-icon,
+:root[data-theme="night"] .choice-card .choice-icon{color:var(--mint)}
+:root[data-theme="night"] .step-chip,
+:root[data-theme="night"] .icon-action,
+:root[data-theme="night"] .filter-chip,
+:root[data-theme="night"] .mindmap-node-actions button{background:var(--paper);color:var(--ink);border-color:var(--line)}
+:root[data-theme="night"] .step-chip.active,
+:root[data-theme="night"] .custom-tag,
+:root[data-theme="night"] .mindmap-scope,
+:root[data-theme="night"] .member-role-badge.muted{background:var(--mint-soft);color:#c2d9cb;border-color:var(--line)}
+:root[data-theme="night"] .status-chip{background:var(--mint-soft);color:#c2d9cb}
+:root[data-theme="night"] .status-chip.done,
+:root[data-theme="night"] .project-status-control.completed{background:#354144;color:#c0cbc6;border-color:#536064}
+:root[data-theme="night"] .project-status-control.paused{background:#463d32;color:#e3c39a;border-color:#6a5943}
+:root[data-theme="night"] .project-status{color:#b8d2c0}
+:root[data-theme="night"] .project-status.paused{color:#e0bd91}
+:root[data-theme="night"] .project-status.completed{color:#aab8b4}
+:root[data-theme="night"] .project-detail-copy p,
+:root[data-theme="night"] .project-stat,
+:root[data-theme="night"] .filter-chip{color:var(--muted)}
+:root[data-theme="night"] .project-stat{background:#2c3d40}
+:root[data-theme="night"] .project-link{background:#2d443b;border-color:#496858;color:#c0d9c8}
+:root[data-theme="night"] .date-badge{background:#30443b;color:#c0d9c8}
+:root[data-theme="night"] .date-badge.overdue{background:#49353a;color:#efb8bf}
+:root[data-theme="night"] .backup-note{background:#2b4148;border-color:#435d65;color:#c0d1d4}
+:root[data-theme="night"] .tag-editor-count{background:#30443b;color:#c0d9c8}
+:root[data-theme="night"] .developers-kicker,
+:root[data-theme="night"] .developers-note{color:var(--muted)}
+:root[data-theme="night"] .developers-kicker span:first-child{background:#393747;color:#d0c9e8}
+:root[data-theme="night"] .developer-card figcaption{background:var(--paper);color:#d0c9e8;border-color:var(--line)}
+:root[data-theme="night"] .mindmap-link-chip{background:var(--blue-soft);color:#c4d8df;border-color:var(--line)}
+:root[data-theme="night"] .member-picker-head span{color:#c2d9cb}
+:root[data-theme="night"] .member-picker-card{background:var(--paper);color:var(--ink);border-color:var(--line)}
+:root[data-theme="night"] .member-picker-card.selected{background:var(--mint-soft);border-color:var(--mint)}
+:root[data-theme="night"] .member-picker-card:hover{background:var(--mint-soft);border-color:var(--mint)}
+:root[data-theme="night"] .btn-plain:hover,
+:root[data-theme="night"] .icon-action:hover{background:var(--mint-soft);color:var(--ink);border-color:var(--mint)}
+:root[data-theme="night"] .calendar-day.outside{color:#849995}
 </style>
 </head>
 <body>
