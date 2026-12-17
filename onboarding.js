@@ -22,7 +22,7 @@
   const STEPS={
     'team-nav':{part:'01 / 团队',title:'先建立团队名册',body:'团队成员可以作为项目和提醒事项的负责人。先进入团队管理，添加一位成员。',hint:'点击左侧导航栏的「团队管理」。',next:'team-add'},
     'team-add':{part:'01 / 团队',title:'找到添加成员',body:'点击「添加成员」打开资料窗口。',hint:'我们会逐项介绍成员资料。',next:'team-name'},
-    'team-name':{part:'01 / 团队',title:'填写成员姓名',body:'在这里输入成员的姓名。这是成员资料的必填项，例如「小澜」。',hint:'填写完成后，点击「下一步」。',next:'team-avatar'},
+    'team-name':{part:'01 / 团队',title:'填写成员姓名',body:'在这里输入成员的姓名。这是成员资料的必填项，例如填写成员在社群中使用的姓名或称呼。',hint:'填写完成后，点击「下一步」。',next:'team-avatar'},
     'team-avatar':{part:'01 / 团队',title:'设置成员头像（可选）',body:'可以上传 PNG、JPEG、WebP 或 GIF 头像；没有头像也完全没关系。',hint:'选好后点击「下一步」，也可以直接跳过头像设置。',next:'team-save'},
     'team-save':{part:'01 / 团队',title:'保存团队成员',body:'成员资料已经准备好。点击下方「保存成员」，保存成功后教程才会进入项目部分。',hint:'请在成员窗口中完成保存。'},
     'project-nav':{part:'02 / 项目',title:'进入项目分类',body:'项目用于归纳一件持续推进的工作，项目下可以继续创建提醒事项。',hint:'点击左侧导航栏的「项目分类」。',next:'project-add'},
@@ -59,6 +59,29 @@
       window.addEventListener('scroll',updateSpotlight,true);
     }
   }
+  function positionGuide(){
+    if(!guide||guide.hidden)return;
+    const vw=window.innerWidth,vh=window.innerHeight,g=guide.getBoundingClientRect();
+    const gw=g.width||Math.min(420,vw-32),gh=g.height||220;
+    if(!target){
+      guide.style.left=Math.max(16,(vw-gw)/2)+'px';
+      guide.style.top=Math.max(16,vh-gh-24)+'px';
+      guide.style.right='auto';guide.style.bottom='auto';return;
+    }
+    const r=target.getBoundingClientRect(),gap=18,pad=16;
+    const candidates=[
+      {left:r.right+gap,top:r.top+(r.height-gh)/2},
+      {left:r.left+(r.width-gw)/2,top:r.bottom+gap},
+      {left:r.left+(r.width-gw)/2,top:r.top-gh-gap},
+      {left:r.left-gw-gap,top:r.top+(r.height-gh)/2}
+    ];
+    const place=candidates.find(p=>p.left>=pad&&p.top>=pad&&p.left+gw<=vw-pad&&p.top+gh<=vh-pad)
+      || {left:Math.min(Math.max(pad,r.left+(r.width-gw)/2),vw-gw-pad),
+          top:r.bottom+gap+gh<=vh-pad?r.bottom+gap:Math.max(pad,r.top-gh-gap)};
+    guide.style.left=Math.max(pad,Math.min(place.left,vw-gw-pad))+'px';
+    guide.style.top=Math.max(pad,Math.min(place.top,vh-gh-pad))+'px';
+    guide.style.right='auto';guide.style.bottom='auto';
+  }
   function updateSpotlight(){
     if(!target||!dim||!spotlight||paused)return;
     const r=target.getBoundingClientRect(),pad=8,w=window.innerWidth,h=window.innerHeight;
@@ -71,6 +94,7 @@
     spotlight.style.left=x+'px';spotlight.style.top=y+'px';
     spotlight.style.width=(right-x)+'px';spotlight.style.height=(bottom-y)+'px';
     dim.hidden=false;spotlight.hidden=false;
+    positionGuide();
   }
   function ensureGuide(){
     ensureLayers();
@@ -98,6 +122,7 @@
     nextButton.hidden=!data.next;
     nextButton.textContent='下一步 →';
     guide.hidden=false;launcher.hidden=true;paused=false;
+    guide.style.left='50%';guide.style.top='auto';guide.style.right='auto';guide.style.bottom='24px';guide.style.transform='translateX(-50%)';
     if(!TARGETS[stage])return;
     let attempts=0;
     const locate=()=>{
@@ -106,7 +131,7 @@
       if(found){
         target=found;target.classList.add('fd-onboard-target');
         found.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
-        setTimeout(updateSpotlight,260);
+        setTimeout(()=>{updateSpotlight();positionGuide()},260);
         return;
       }
       if(++attempts<25)locateTimer=setTimeout(locate,120);
