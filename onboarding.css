@@ -1,0 +1,52 @@
+/* FDCS Workbench · independent first-run guide */
+.fd-onboard-target{
+  position:relative!important;
+  z-index:10001!important;
+  isolation:isolate;
+  outline:3px solid #a8dfbf!important;
+  outline-offset:4px!important;
+  border-radius:12px!important;
+  box-shadow:0 0 0 9999px rgba(9,22,25,.76)!important;
+  transition:outline-color .18s ease;
+}
+.fd-onboard-guide{
+  position:fixed;right:24px;bottom:24px;z-index:10003;
+  width:min(390px,calc(100vw - 32px));
+  padding:20px 20px 16px;border:1px solid rgba(255,255,255,.78);
+  border-radius:20px;background:#fbfcf7;color:#293a35;
+  box-shadow:0 22px 70px rgba(8,28,31,.32);
+  font-family:Inter,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+}
+.fd-onboard-guide[hidden]{display:none!important}
+.fd-onboard-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.fd-onboard-kicker{font-size:9px;letter-spacing:1.8px;font-weight:900;color:#61947c}
+.fd-onboard-count{font-size:10px;color:#8a9a91;font-weight:700}
+.fd-onboard-guide h3{font-size:17px;line-height:1.4;margin:0 0 8px;color:#29483f}
+.fd-onboard-guide p{font-size:11px;line-height:1.85;color:#687970;margin:0 0 14px}
+.fd-onboard-progress{height:4px;background:#e8eee8;border-radius:99px;overflow:hidden;margin:0 0 15px}
+.fd-onboard-progress span{display:block;height:100%;background:#8bc5a5;border-radius:99px;transition:width .2s}
+.fd-onboard-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fd-onboard-actions-right{display:flex;gap:7px;margin-left:auto}
+.fd-onboard-btn{border:1px solid #dce6dc;border-radius:10px;padding:9px 12px;background:#fff;color:#64756d;font-size:10px;font-weight:800;cursor:pointer}
+.fd-onboard-btn.primary{background:#a9d2b7;border-color:#a9d2b7;color:#23473b}
+.fd-onboard-btn:hover{filter:brightness(.97)}
+.fd-onboard-close{width:27px;height:27px;border:0;border-radius:8px;background:#edf2ed;color:#6e8176;font-size:17px;cursor:pointer}
+.fd-onboard-launcher{
+  position:fixed;right:20px;bottom:20px;z-index:10002;
+  border:1px solid #c9dfd0;border-radius:12px;padding:10px 14px;
+  background:#f9fff9;color:#37664d;font-size:11px;font-weight:800;
+  box-shadow:0 8px 28px rgba(20,50,35,.16);cursor:pointer
+}
+.fd-onboard-entry{
+  display:flex;align-items:flex-start;gap:12px;margin:14px 0 4px;
+  padding:13px 14px;border:1px solid #dce9df;border-radius:13px;
+  background:linear-gradient(135deg,#f4faf4,#fffaf3)
+}
+.fd-onboard-entry-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:#e2efe5;color:#54846a;font-size:17px}
+.fd-onboard-entry-copy{min-width:0}
+.fd-onboard-entry-copy strong{display:block;font-size:11px;color:#385c49;margin:1px 0 4px}
+.fd-onboard-entry-copy p{font-size:9px;line-height:1.7;color:#819087;margin:0}
+@media(max-width:760px){
+  .fd-onboard-guide{right:12px;bottom:calc(82px + env(safe-area-inset-bottom));width:calc(100vw - 24px);padding:17px}
+  .fd-onboard-launcher{right:12px;bottom:calc(82px + env(safe-area-inset-bottom))}
+}
