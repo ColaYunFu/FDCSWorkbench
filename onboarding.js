@@ -72,7 +72,7 @@
   function resume(){if(!stage)return;paused=false;paint()}
   function skipStage(){
     if(stage==='team-nav'||stage==='team-intro'||stage==='team-add'||stage==='team-form'){setStage('project-nav');return}
-    if(stage==='project-nav'||stage==='project-intro'||stage==='project-add'||stage==='project-form'){setStage('reminder-add');return}
+    if(stage==='project-nav'||stage==='project-intro'||stage==='project-add'||stage==='project-form'){finish();return}
     if(stage==='reminder-add'||stage==='reminder-form'){finish();return}
   }
   function advance(){
