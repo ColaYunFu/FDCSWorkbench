@@ -66,7 +66,7 @@
     if(!target){
       guide.style.left=Math.max(16,(vw-gw)/2)+'px';
       guide.style.top=Math.max(16,vh-gh-24)+'px';
-      guide.style.right='auto';guide.style.bottom='auto';return;
+      guide.style.right='auto';guide.style.bottom='auto';guide.style.transform='none';return;
     }
     const r=target.getBoundingClientRect(),gap=18,pad=16;
     const candidates=[
@@ -80,7 +80,7 @@
           top:r.bottom+gap+gh<=vh-pad?r.bottom+gap:Math.max(pad,r.top-gh-gap)};
     guide.style.left=Math.max(pad,Math.min(place.left,vw-gw-pad))+'px';
     guide.style.top=Math.max(pad,Math.min(place.top,vh-gh-pad))+'px';
-    guide.style.right='auto';guide.style.bottom='auto';
+    guide.style.right='auto';guide.style.bottom='auto';guide.style.transform='none';
   }
   function updateSpotlight(){
     if(!target||!dim||!spotlight||paused)return;
