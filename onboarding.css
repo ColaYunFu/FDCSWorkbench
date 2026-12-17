@@ -45,3 +45,17 @@
   .fd-onboard-guide{width:calc(100vw - 24px);padding:17px;max-height:calc(100vh - 32px);overflow:auto}
   .fd-onboard-launcher{right:12px;bottom:calc(82px + env(safe-area-inset-bottom))}
 }
+
+/* Floating next action stays beside the currently highlighted control. */
+.fd-onboard-next-float{
+  position:fixed;z-index:10005;min-width:132px;min-height:46px;
+  padding:12px 20px;border:1px solid #9bc9a9;border-radius:13px;
+  background:#a9d2b7;color:#23473b;font-size:13px;font-weight:900;
+  letter-spacing:.25px;box-shadow:0 8px 24px rgba(25,65,43,.28);
+  cursor:pointer;white-space:nowrap;transition:filter .15s,transform .15s;
+}
+.fd-onboard-next-float:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.fd-onboard-next-float[hidden]{display:none!important}
+@media(max-width:760px){
+  .fd-onboard-next-float{min-width:118px;min-height:42px;padding:10px 16px;font-size:12px}
+}
