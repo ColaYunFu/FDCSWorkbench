@@ -1,14 +1,9 @@
 /* FDCS Workbench · independent first-run guide */
-.fd-onboard-target{
-  position:relative!important;
-  z-index:10001!important;
-  isolation:isolate;
-  outline:3px solid #a8dfbf!important;
-  outline-offset:4px!important;
-  border-radius:12px!important;
-  box-shadow:0 0 0 9999px rgba(9,22,25,.76)!important;
-  transition:outline-color .18s ease;
-}
+.fd-onboard-target{outline:3px solid #a8dfbf!important;outline-offset:4px!important;border-radius:12px!important}
+.fd-onboard-dim{position:fixed;inset:0;z-index:9997;pointer-events:none}
+.fd-onboard-dim[hidden],.fd-onboard-spotlight[hidden]{display:none!important}
+.fd-onboard-dim-piece{position:absolute;background:rgba(9,22,25,.76)}
+.fd-onboard-spotlight{position:fixed;z-index:9998;border:3px solid #a8dfbf;border-radius:13px;box-shadow:0 0 0 2px rgba(255,255,255,.22);pointer-events:none;transition:top .16s,left .16s,width .16s,height .16s}
 .fd-onboard-guide{
   position:fixed;right:24px;bottom:24px;z-index:10003;
   width:min(390px,calc(100vw - 32px));
