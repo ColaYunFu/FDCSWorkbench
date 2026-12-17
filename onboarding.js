@@ -41,7 +41,7 @@
     'project-name':'project-description','project-description':'project-save',
     'reminder-title':'reminder-project','reminder-project':'reminder-time','reminder-time':'reminder-save'
   };
-  let stage=null,guide=null,launcher=null,dim=null,spotlight=null,target=null,paused=false,locateTimer=null;
+  let stage=null,guide=null,launcher=null,nextFloat=null,dim=null,spotlight=null,target=null,paused=false,locateTimer=null;
   const $=(selector,root=document)=>root.querySelector(selector);
   function clearHighlight(){
     if(target){target.classList.remove('fd-onboard-target');target=null}
@@ -82,6 +82,22 @@
     guide.style.top=Math.max(pad,Math.min(place.top,vh-gh-pad))+'px';
     guide.style.right='auto';guide.style.bottom='auto';guide.style.transform='none';
   }
+  function positionNextButton(){
+    if(!nextFloat||nextFloat.hidden||!target||paused)return;
+    const r=target.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight;
+    const bw=nextFloat.offsetWidth||132,bh=nextFloat.offsetHeight||46,gap=14,pad=12;
+    const options=[
+      {left:r.right+gap,top:r.top+(r.height-bh)/2},
+      {left:r.left+(r.width-bw)/2,top:r.bottom+gap},
+      {left:r.left+(r.width-bw)/2,top:r.top-bh-gap},
+      {left:r.left-bw-gap,top:r.top+(r.height-bh)/2}
+    ];
+    const p=options.find(v=>v.left>=pad&&v.top>=pad&&v.left+bw<=vw-pad&&v.top+bh<=vh-pad)
+      || {left:Math.max(pad,Math.min(r.right-bw,vw-bw-pad)),
+          top:r.bottom+gap+bh<=vh-pad?r.bottom+gap:Math.max(pad,r.top-bh-gap)};
+    nextFloat.style.left=Math.max(pad,Math.min(p.left,vw-bw-pad))+'px';
+    nextFloat.style.top=Math.max(pad,Math.min(p.top,vh-bh-pad))+'px';
+  }
   function updateSpotlight(){
     if(!target||!dim||!spotlight||paused)return;
     const r=target.getBoundingClientRect(),pad=8,w=window.innerWidth,h=window.innerHeight;
@@ -94,19 +110,19 @@
     spotlight.style.left=x+'px';spotlight.style.top=y+'px';
     spotlight.style.width=(right-x)+'px';spotlight.style.height=(bottom-y)+'px';
     dim.hidden=false;spotlight.hidden=false;
-    positionGuide();
+    positionGuide();positionNextButton();
   }
   function ensureGuide(){
     ensureLayers();
     if(guide)return;
     guide=document.createElement('section');guide.className='fd-onboard-guide';guide.hidden=true;
     guide.setAttribute('role','dialog');guide.setAttribute('aria-live','polite');
-    guide.innerHTML='<div class="fd-onboard-top"><span class="fd-onboard-kicker">FUDONG WORKSPACE GUIDE</span><span class="fd-onboard-count"></span><button class="fd-onboard-close" type="button" data-guide-close aria-label="暂时关闭教程">×</button></div><div class="fd-onboard-progress"><span></span></div><h3></h3><p></p><div class="fd-onboard-actions"><button class="fd-onboard-btn" type="button" data-guide-pause>暂时关闭</button><div class="fd-onboard-actions-right"><button class="fd-onboard-btn primary" type="button" data-guide-next>下一步 →</button></div></div>';
+    guide.innerHTML='<div class="fd-onboard-top"><span class="fd-onboard-kicker">FUDONG WORKSPACE GUIDE</span><span class="fd-onboard-count"></span><button class="fd-onboard-close" type="button" data-guide-close aria-label="暂时关闭教程">×</button></div><div class="fd-onboard-progress"><span></span></div><h3></h3><p></p><div class="fd-onboard-actions"><button class="fd-onboard-btn" type="button" data-guide-pause>暂时关闭</button></div>';
     document.body.appendChild(guide);
     guide.addEventListener('click',e=>{
       if(e.target.closest('[data-guide-close],[data-guide-pause]')){pause();return}
-      if(e.target.closest('[data-guide-next]')){advanceField();return}
     });
+    nextFloat=document.createElement('button');nextFloat.className='fd-onboard-next-float';nextFloat.type='button';nextFloat.textContent='下一步 →';nextFloat.addEventListener('click',advanceField);nextFloat.hidden=true;document.body.appendChild(nextFloat);
     launcher=document.createElement('button');launcher.className='fd-onboard-launcher';launcher.type='button';launcher.textContent='继续新手教程';launcher.hidden=true;
     launcher.addEventListener('click',resume);document.body.appendChild(launcher);
   }
@@ -118,9 +134,7 @@
     guide.querySelector('h3').textContent=data.title;
     guide.querySelector('p').textContent=data.body+' '+data.hint;
     guide.querySelector('.fd-onboard-progress span').style.width=stage.startsWith('team-')?'33%':stage.startsWith('project-')?'66%':'100%';
-    const nextButton=guide.querySelector('[data-guide-next]');
-    nextButton.hidden=!data.next;
-    nextButton.textContent='下一步 →';
+    nextFloat.hidden=!data.next;
     guide.hidden=false;launcher.hidden=true;paused=false;
     guide.style.left='50%';guide.style.top='auto';guide.style.right='auto';guide.style.bottom='24px';guide.style.transform='translateX(-50%)';
     if(!TARGETS[stage])return;
@@ -131,7 +145,7 @@
       if(found){
         target=found;target.classList.add('fd-onboard-target');
         found.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
-        setTimeout(()=>{updateSpotlight();positionGuide()},260);
+        setTimeout(()=>{updateSpotlight();positionGuide();positionNextButton()},260);
         return;
       }
       if(++attempts<25)locateTimer=setTimeout(locate,120);
@@ -140,7 +154,7 @@
     locateTimer=setTimeout(locate,80);
   }
   function setStage(next){stage=next;paint()}
-  function pause(){paused=true;clearHighlight();if(guide)guide.hidden=true;if(launcher)launcher.hidden=false}
+  function pause(){paused=true;clearHighlight();if(guide)guide.hidden=true;if(nextFloat)nextFloat.hidden=true;if(launcher)launcher.hidden=false}
   function resume(){if(!stage)return;paint()}
   function advanceField(){
     const next=STEPS[stage]?.next;
@@ -148,7 +162,7 @@
   }
   function finish(){
     clearHighlight();stage=null;paused=false;
-    if(guide)guide.remove();if(launcher)launcher.remove();guide=null;launcher=null;
+    if(guide)guide.remove();if(launcher)launcher.remove();if(nextFloat)nextFloat.remove();guide=null;launcher=null;nextFloat=null;
     const note=document.createElement('div');note.className='fd-onboard-guide';note.setAttribute('role','status');
     note.innerHTML='<div class="fd-onboard-top"><span class="fd-onboard-kicker">GUIDE COMPLETED</span><button class="fd-onboard-close" type="button" aria-label="关闭">×</button></div><h3>工作台基础流程完成！</h3><p>你已经走过团队成员、项目和提醒事项的创建流程。之后可以随时在工作台中继续完善资料。</p>';
     document.body.appendChild(note);note.querySelector('button').addEventListener('click',()=>note.remove());setTimeout(()=>note.remove(),6500);
