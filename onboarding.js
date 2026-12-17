@@ -23,10 +23,27 @@
     'reminder-add':['03 / REMINDER','给项目添加提醒','项目已经建立。现在点击「添加提醒事项」，把具体待办放进项目里，并设置时间、负责人和状态。','从项目详情创建的提醒会自动关联当前项目。','添加提醒事项'],
     'reminder-form':['03 / REMINDER','设置提醒内容','填写提醒内容，可以设置日期时间、负责人和状态。确认关联项目后保存即可。','保存后，新手教程就完成啦。','我知道了']
   };
-  let stage=null, target=null, guide=null, launcher=null, paused=false;
+  let stage=null, target=null, guide=null, launcher=null, paused=false, dim=null, spotlight=null;
   const $=(s,root=document)=>root.querySelector(s);
-  function clearTarget(){if(target){target.classList.remove('fd-onboard-target');target=null}}
+  function clearTarget(){if(target){target.classList.remove('fd-onboard-target');target=null}if(dim)dim.hidden=true;if(spotlight)spotlight.hidden=true}
+  function updateSpotlight(){
+    if(!target||!dim||!spotlight||paused)return;
+    const r=target.getBoundingClientRect(),pad=8,w=window.innerWidth,h=window.innerHeight;
+    const x=Math.max(0,r.left-pad),y=Math.max(0,r.top-pad),right=Math.min(w,r.right+pad),bottom=Math.min(h,r.bottom+pad);
+    const pieces=dim.children;
+    const set=(el,left,top,width,height)=>{el.style.left=left+'px';el.style.top=top+'px';el.style.width=Math.max(0,width)+'px';el.style.height=Math.max(0,height)+'px'};
+    set(pieces[0],0,0,w,y);set(pieces[1],0,bottom,w,h-bottom);set(pieces[2],0,y,x,bottom-y);set(pieces[3],right,y,w-right,bottom-y);
+    spotlight.style.left=x+'px';spotlight.style.top=y+'px';spotlight.style.width=(right-x)+'px';spotlight.style.height=(bottom-y)+'px';
+    dim.hidden=false;spotlight.hidden=false;
+  }
   function ensureUI(){
+    if(!dim){
+      dim=document.createElement('div');dim.className='fd-onboard-dim';dim.hidden=true;
+      for(let i=0;i<4;i++){const piece=document.createElement('div');piece.className='fd-onboard-dim-piece';dim.appendChild(piece)}
+      document.body.appendChild(dim);
+      spotlight=document.createElement('div');spotlight.className='fd-onboard-spotlight';spotlight.hidden=true;document.body.appendChild(spotlight);
+      window.addEventListener('resize',updateSpotlight);window.addEventListener('scroll',updateSpotlight,true);
+    }
     if(!guide){
       guide=document.createElement('section');guide.className='fd-onboard-guide';guide.hidden=true;guide.setAttribute('role','dialog');guide.setAttribute('aria-live','polite');
       guide.innerHTML='<div class="fd-onboard-top"><span class="fd-onboard-kicker">FUDONG WORKSPACE GUIDE</span><span class="fd-onboard-count"></span><button class="fd-onboard-close" type="button" data-guide-close aria-label="暂时关闭教程">×</button></div><div class="fd-onboard-progress"><span></span></div><h3></h3><p></p><div class="fd-onboard-actions"><button class="fd-onboard-btn" type="button" data-guide-skip>暂时跳过</button><div class="fd-onboard-actions-right"><button class="fd-onboard-btn primary" type="button" data-guide-next>下一步 →</button></div></div>';
@@ -61,7 +78,7 @@
       const locate=()=>{
         if(paused||stage!==Object.keys(TARGETS).find(key=>TARGETS[key]===selector))return;
         const found=$(selector);
-        if(found){target=found;target.classList.add('fd-onboard-target');found.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});return}
+        if(found){target=found;target.classList.add('fd-onboard-target');found.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});setTimeout(updateSpotlight,220);return}
         if(++attempts<12)setTimeout(locate,100);
       };
       setTimeout(locate,40);
