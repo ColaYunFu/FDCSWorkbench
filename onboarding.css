@@ -1,5 +1,5 @@
 /* FDCS Workbench · independent first-run guide */
-.fd-onboard-target{outline:3px solid #a8dfbf!important;outline-offset:4px!important;border-radius:12px!important}
+.fd-onboard-target{outline:3px solid #a8dfbf!important;outline-offset:4px!important;border-radius:9px!important;box-shadow:0 0 0 5px rgba(168,223,191,.2)!important}
 .fd-onboard-dim{position:fixed;inset:0;z-index:9997;pointer-events:none}
 .fd-onboard-dim[hidden],.fd-onboard-spotlight[hidden]{display:none!important}
 .fd-onboard-dim-piece{position:absolute;background:rgba(9,22,25,.76)}
